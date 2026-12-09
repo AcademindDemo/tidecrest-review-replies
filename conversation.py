@@ -1,5 +1,5 @@
 from reviews import SAM
-from tidecrest import draft, reply_text
+from tidecrest import draft
 
 turns = [
     "Draft a short reply to this customer review:\n\n" + SAM,
@@ -9,10 +9,8 @@ turns = [
 messages = []
 
 for turn in turns:
+    print(f"> {turn}\n")
     messages.append({"role": "user", "content": turn})
     message = draft(messages)
     messages.append({"role": "assistant", "content": message.content})
-
-    print(f"> {turn}\n")
-    print(reply_text(message))
     print(f"\nmessages sent: {len(messages) - 1}, input_tokens={message.usage.input_tokens}\n")
